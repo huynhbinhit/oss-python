@@ -1,0 +1,25 @@
+name: Deploy python to Render
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: render-main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python check.py
+      - name: Trigger Render
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK"
+          curl -fsS -X POST "$HOOK" -o /dev/null
