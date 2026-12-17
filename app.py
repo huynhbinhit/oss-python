@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 from wsgiref.simple_server import make_server
 
-TITLE = "Lê Huỳnh Phúc Bình - DH52300120 - V1"
+TITLE = "Le Huynh Phuc Binh - DH52300120 - V1"
 DB = Path(os.getenv("DATA_DIR", "data")) / "users.db"
 
 
@@ -16,7 +16,7 @@ def init_db():
                      "(id INTEGER PRIMARY KEY, name TEXT NOT NULL)")
         if not conn.execute("SELECT 1 FROM users LIMIT 1").fetchone():
             conn.executemany("INSERT INTO users(name) VALUES (?)",
-                             [("Phúc Bình",), ("An",), ("Bình",)])
+                             [("Phuc Binh",), ("An",), ("Bình",)])
 
 
 def home(environ, start_response):
