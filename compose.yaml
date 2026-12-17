@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8182:8000"
+    volumes:
+      - users_data:/app/data
+volumes:
+  users_data:
